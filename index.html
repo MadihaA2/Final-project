@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMW | The Ultimate Driving Machine</title>
+  <style>
+    /* Reset and Base Styling */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #000;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 80px;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      z-index: 1000;
+      transition: background 0.3s;
+    }
+
+    nav:hover {
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: 700;
+      color: #00aaff;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px #00aaff, 0 0 20px #0077ff;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 40px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      background: #00aaff;
+      left: 0;
+      bottom: -5px;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    nav ul li a:hover {
+      color: #00aaff;
+    }
+
+    /* Banner Section */
+    .banner {
+      background-image: url('https://cdn.pixabay.com/photo/2018/01/15/07/51/bmw-3089042_1280.jpg');
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .banner-content {
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 2s ease;
+    }
+
+    .banner-content h1 {
+      font-size: 65px;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: #00aaff;
+      text-shadow: 0 0 15px #00aaff, 0 0 25px #0077ff;
+      animation: glow 2s infinite alternate;
+    }
+
+    .banner-content p {
+      font-size: 22px;
+      margin-top: 15px;
+      color: #ccc;
+      letter-spacing: 1px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 35px;
+      border: 2px solid #00aaff;
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      border-radius: 30px;
+      transition: 0.4s;
+    }
+
+    .btn:hover {
+      background-color: #00aaff;
+      box-shadow: 0 0 20px #00aaff;
+      transform: scale(1.1);
+    }
+
+    /* Animation Effects */
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00aaff; }
+      to { text-shadow: 0 0 25px #00aaff, 0 0 40px #0077ff; }
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(50px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        padding: 15px 20px;
+      }
+      nav ul {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .banner-content h1 {
+        font-size: 45px;
+      }
+      .banner-content p {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="logo">BMW</div>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Models</a></li>
+      <li><a href="#">Showroom</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Banner Section -->
+  <section class="banner">
+    <div class="banner-content">
+      <h1>The Ultimate Driving Machine</h1>
+      <p>Power • Precision • Performance</p>
+      <a href="#" class="btn">Explore Models</a>
+    </div>
+  </section>
+
+</body>
+</html>
